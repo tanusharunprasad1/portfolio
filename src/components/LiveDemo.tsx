@@ -7,6 +7,13 @@ interface DemoProps {
   onNotify: (msg: string) => void;
 }
 
+type EvalCase = {
+  name: string;
+  pass: boolean;
+  ms: number;
+  score: number;
+};
+
 const EVAL_PRESETS = {
   "Prompt v1": [
     { name: "JSON schema extraction", pass: true, ms: 210, score: 0.92 },
@@ -26,7 +33,7 @@ const EVAL_PRESETS = {
     { name: "Multi-step reasoning", pass: false, ms: 140, score: 0.62 },
     { name: "Refusal on unsafe input", pass: true, ms: 84, score: 0.9 },
   ],
-} as const;
+} satisfies Record<string, readonly EvalCase[]>;
 
 type EvalPresetKey = keyof typeof EVAL_PRESETS;
 type Status = "Confirmed" | "Pending" | "Absent";
@@ -48,7 +55,7 @@ export default function LiveDemo({ projectId, onNotify }: DemoProps) {
 
   // BenchLoop state
   const [evalPreset, setEvalPreset] = useState<EvalPresetKey>("Prompt v2 (CoT)");
-  const [evalResults, setEvalResults] = useState(() =>
+  const [evalResults, setEvalResults] = useState<EvalCase[]>(() =>
     EVAL_PRESETS["Prompt v2 (CoT)"].map((c) => ({ ...c }))
   );
   const [evalRunning, setEvalRunning] = useState(false);
@@ -262,7 +269,7 @@ export default function LiveDemo({ projectId, onNotify }: DemoProps) {
 
   if (projectId === "testing-suite") {
     const lenOk = guardInput.length >= 3 && guardInput.length <= 64;
-    const sqliOk = !/('|--|;|drop\s+table|union\s+select|or\s+1=1)/i.test(guardInput);
+    const sqliOk = !/('|--|;|drop\s+table|union\s+select|\bor\b\s+1=1)/i.test(guardInput);
     const xssOk = !/(<img|<script|onerror=|onload=|javascript:)/i.test(guardInput);
     const formatOk = /^[^\s<>'";]+$/.test(guardInput.trim());
     const checks = [
