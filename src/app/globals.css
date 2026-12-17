@@ -1,0 +1,58 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  @apply bg-surface-light text-[#0F172A] dark:bg-surface-dark dark:text-[#F1F5F9] antialiased transition-colors duration-300;
+}
+
+.bg-dot-grid {
+  background-image: radial-gradient(rgba(14, 121, 178, 0.12) 1px, transparent 1px);
+  background-size: 24px 24px;
+}
+
+.dark .bg-dot-grid {
+  background-image: radial-gradient(rgba(123, 200, 246, 0.11) 1px, transparent 1px);
+}
+
+.racing-stripe {
+  background: linear-gradient(90deg, #7BC8F6 0%, #7BC8F6 50%, #D9531E 50%, #D9531E 100%);
+}
+
+.spotlight-card {
+  position: relative;
+  overflow: hidden;
+}
+
+.spotlight-card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.28s ease;
+  background: radial-gradient(
+    420px circle at var(--mouse-x, 50%) var(--mouse-y, 50%),
+    rgba(217, 83, 30, 0.12),
+    rgba(123, 200, 246, 0.10) 35%,
+    transparent 60%
+  );
+  z-index: 1;
+}
+
+.dark .spotlight-card::before {
+  background: radial-gradient(
+    420px circle at var(--mouse-x, 50%) var(--mouse-y, 50%),
+    rgba(217, 83, 30, 0.18),
+    rgba(123, 200, 246, 0.14) 38%,
+    transparent 62%
+  );
+}
+
+.spotlight-card:hover::before {
+  opacity: 1;
+}
